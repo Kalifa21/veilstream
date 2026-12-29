@@ -14,7 +14,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P1-1 lib/money.ts with node:test tests. Accept: tests pass. (Proof: `npm test` 11/11 pass; `npm run typecheck` exit 0; `npm run compile` exit 0.)
 - [x] P1-2 Negative checks script. Accept: non-employee claim, non-employer pause and zero-address constructor all revert. (Proof: `npm run check:negative` exit 0 — 5/5 custom errors matched: `NotEmployee`, `NotEmployer`, `NotEmployee` on stream 1, `NotEmployer` on stream 1, `ZeroAddress`; `npm run typecheck` exit 0.)
 - [x] P1-3 Pause test on testnet. Accept: earned amount claimable while paused; no pay added for paused time. (Proof: pause tx `0xdbd99d6890505895b4f5f88c3af56f2a7a45ca13acce99a88754bdda6fea3178`, `bankedAtPause=3474625` = `385 * 9025s`; claim #1 after 32s paused paid `3474625` (`banked=0`); claim #2 after 35s paused paid `0` (`banked=0`); exit 0.)
-- [ ] P1-4 Verify contract on BscScan. Accept: verified source visible.
+- [x] P1-4 Verify contract on BscScan. Accept: verified source visible. (Proof: `scripts/verify.mjs` generated `artifacts/standard-input.json` with exact 4999-byte match; user uploaded via Standard-Json-Input and confirmed green checkmark on `testnet.bscscan.com/address/0x4AeEA9cbAE5E66494782B3aAa6dAa25f87Ed908F#code`.)
 
 ## Phase 2: frontend (6 - 10 Jan)
 - [ ] P2-1 Wallet connect (EIP-6963) + health strip. Accept: two wallets listed; wrong chain blocked.
@@ -45,6 +45,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P1-4 | pass: `scripts/verify.mjs` generated `artifacts/standard-input.json` (7 sources, exact 4999-byte match); manual upload on `testnet.bscscan.com/verifyContract` succeeded (user confirmed green checkmark on `#code`) | pending commit
 - 2026-12-29 | P1-3 | pass: stream 0 pause (`0xdbd9...3178`, `bankedAtPause=3474625` = 385×9025s) -> claim #1 (`0xc781...8ee1`, +32s paused, `delta1=3474625`, `banked=0`) -> claim #2 (`0x5fe5...8661`, +35s paused, `delta2=0`, `banked=0`); exit 0; stream 0 left paused | pending commit
 - 2026-12-29 | P1-2 | pass: created `scripts/negative-checks.ts` & `"check:negative"` script; 5/5 read-only checks reverted with exact custom errors (`NotEmployee`, `NotEmployer`, `ZeroAddress`, incl. stream 1 cross-role checks); `typecheck` exit 0 | pending commit
 - 2026-12-29 | P1-1 | pass: created `lib/money.ts` & `lib/money.test.ts`, added `"test"` script; `npm test` 11/11 pass, `npm run typecheck` exit 0, `npm run compile` exit 0 (4999 bytes) | pending commit

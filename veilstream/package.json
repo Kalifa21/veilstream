@@ -17,7 +17,8 @@
     "fund": "node --env-file=.env scripts/fund.mjs",
     "claim": "tsx --env-file=.env scripts/claim.ts",
     "check:negative": "tsx --env-file=.env scripts/negative-checks.ts",
-    "check:pause": "tsx --env-file=.env scripts/pause-test.ts"
+    "check:pause": "tsx --env-file=.env scripts/pause-test.ts",
+    "verify": "node --env-file=.env scripts/verify.mjs"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",
