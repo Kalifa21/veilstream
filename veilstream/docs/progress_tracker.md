@@ -19,7 +19,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 ## Phase 2: frontend (6 - 10 Jan)
 - [x] P2-1 Wallet connect (EIP-6963) + health strip. Accept: two wallets listed; wrong chain blocked. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed UI, wallets, wrong-chain block, health strip, light/dark liquid-glass theme, collapsing top-right bubble, and local wallet icons.)
 - [x] P2-2 Employer setup (approve, wrap, setOperator). Accept: a new wallet completes it in the UI. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed all 4 steps — Mint, Approve, Wrap, Authorize — confirmed in Chrome UI.)
-- [ ] P2-3 Create stream with progress states. Accept: stream appears in the list.
+- [x] P2-3 Create stream with progress states. Accept: stream appears in the list. (Proof: tx `0x4d4645890f3d5ef72855efb172729eb631919c5617e2f0e76d38a67ff6be69df`, status 1, block 151376490, gasUsed 586731, stream #2 created, `streamCount=3`; `typecheck` exit 0, `test` 11/11.)
 - [ ] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot.
 - [ ] P2-5 Claim, pause, resume. Accept: all three from the UI.
 - [ ] P2-6 Auditor delegate, view, revoke. Accept: auditor reads, then cannot after revoke (clear cached values).
@@ -41,10 +41,11 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q1 USDCMock mint(address,uint256) signature and limit. (Partially verified in P0-5: `mint(address,uint256)` exists and minted `1000` USDC with 6 decimals; upper mint cap not probed.)
 - Q2 cUSDCMock behaves like the OpenZeppelin ERC7984 wrapper (wrap, setOperator, confidentialTransferFrom). (Verified in P0-5: EIP-1967 proxy -> impl `0xc2200ccdB8900A7678F0223528536332c2496795`; `underlying()`, `wrap`, `setOperator`, and `confidentialTransferFrom` all succeeded live. Shortfall-returns-0 case not yet tested live.)
 - Q3 Testnet relayer needs no API key. (Verified in P0-4: `encrypt` and `decryptValues` succeeded against `https://relayer.testnet.zama.org` with no API key.)
-- Q4 Stream list: can the public RPC serve event logs? Fallback: loop over streamCount.
+- Q4 Stream list: can the public RPC serve event logs? Fallback: loop over streamCount. (Using `streamCount` loop in `lib/streams.ts` — confirmed live in P2-3.)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P2-3 | pass: UI created stream #2 (`0x4d4645890f3d5ef72855efb172729eb631919c5617e2f0e76d38a67ff6be69df`, status 1, block 151376490, gasUsed 586731, `streamCount=3`); `typecheck` exit 0, `test` 11/11; Q4 resolved via `streamCount` loop | pending commit
 - 2026-12-29 | P2-2 | pass: added `lib/abis.ts`, `lib/tx.ts`, `app/components/EmployerSetup.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed all 4 steps (Mint, Approve, Wrap, Authorize) confirmed in Chrome UI | pending commit
 - 2026-12-29 | P2-1 | pass: full liquid-glass UI (dark obsidian monochrome + stone-mist light mode, theme toggle, collapsing top-right glass bubble, single Connect Wallet popover with EIP-6963 + legacy fallbacks + local wallet SVGs, wrong-chain block, health strip); `typecheck` exit 0, `test` 11/11; user approved | pending commit
 - 2026-12-29 | P1-4 | pass: `scripts/verify.mjs` generated `artifacts/standard-input.json` (7 sources, exact 4999-byte match); manual upload on `testnet.bscscan.com/verifyContract` succeeded (user confirmed green checkmark on `#code`) | pending commit

@@ -2,7 +2,9 @@
 
 import { useCallback, useState } from "react";
 import { CHAIN_ID, PAYROLL_ADDRESS } from "../../lib/contracts";
+import { CreateStreamForm } from "./CreateStreamForm";
 import { EmployerSetup } from "./EmployerSetup";
+import { EmployerStreams } from "./EmployerStreams";
 import { FloatingNav } from "./FloatingNav";
 import { HealthStrip } from "./HealthStrip";
 import { BriefcaseIcon, EyeIcon, GlobeIcon, LockIcon, ShieldIcon, UserIcon } from "./Icons";
@@ -12,10 +14,12 @@ import { WalletProvider, useWallet } from "./WalletContext";
 function VeilStreamContent() {
   const { account, isWrongChain, isSwitching, switchChain } = useWallet();
   const [walletOpen, setWalletOpen] = useState(false);
+  const [streamsRefreshNonce, setStreamsRefreshNonce] = useState(0);
 
   const toggleWallet = useCallback(() => setWalletOpen((open) => !open), []);
   const closeWallet = useCallback(() => setWalletOpen(false), []);
   const openWallet = useCallback(() => setWalletOpen(true), []);
+  const handleStreamCreated = useCallback(() => setStreamsRefreshNonce((n) => n + 1), []);
 
   const ready = Boolean(PAYROLL_ADDRESS) && account !== null && !isWrongChain;
 
@@ -155,13 +159,17 @@ function VeilStreamContent() {
                   Employer
                 </h2>
                 <p className="section-desc">
-                  Fund encrypted cUSDC and authorize the payroll contract. Stream creation arrives in
-                  P2-3.
+                  Fund encrypted cUSDC, authorize the payroll contract, and create encrypted
+                  per-second streams. Pause and resume arrive in P2-5.
                 </p>
               </div>
             </div>
           </div>
-          <EmployerSetup />
+          <div style={{ display: "grid", gap: "16px" }}>
+            <EmployerSetup />
+            <CreateStreamForm onCreated={handleStreamCreated} />
+            <EmployerStreams refreshNonce={streamsRefreshNonce} />
+          </div>
         </section>
 
         <section id="privacy" aria-labelledby="privacy-heading">
