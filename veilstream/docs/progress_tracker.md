@@ -11,7 +11,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P0-6 Browser spike: one bare Next.js page, connect, encrypt, createStream. Accept: tx succeeds in Chrome with MetaMask or Rabby; UI does not freeze. (Proof: tx `0x591b94260b1e3ca9201ffc7af92ba29eb5ccb891c48d6d2de07f92d9ee5cb18f`, status 1, block 151360709, gasUsed 586767, streamCount=2; user confirmed UI heartbeat smooth; `encrypt.worker.js:86` warned about missing COOP/COEP for multi-threaded WASM, ran single-threaded in worker cleanly.)
 
 ## Phase 1: contract and logic (2 - 5 Jan)
-- [ ] P1-1 lib/money.ts with node:test tests. Accept: tests pass.
+- [x] P1-1 lib/money.ts with node:test tests. Accept: tests pass. (Proof: `npm test` 11/11 pass; `npm run typecheck` exit 0; `npm run compile` exit 0.)
 - [ ] P1-2 Negative checks script. Accept: non-employee claim, non-employer pause and zero-address constructor all revert.
 - [ ] P1-3 Pause test on testnet. Accept: earned amount claimable while paused; no pay added for paused time.
 - [ ] P1-4 Verify contract on BscScan. Accept: verified source visible.
@@ -45,6 +45,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P1-1 | pass: created `lib/money.ts` & `lib/money.test.ts`, added `"test"` script; `npm test` 11/11 pass, `npm run typecheck` exit 0, `npm run compile` exit 0 (4999 bytes) | pending commit
 - 2026-12-29 | P0-6 | pass: Chrome browser spike created stream 1 (`0x591b94260b1e3ca9201ffc7af92ba29eb5ccb891c48d6d2de07f92d9ee5cb18f`, status 1, block 151360709, gasUsed 586767, streamCount=2); smooth UI heartbeat in `encrypt.worker.js`; noted COOP/COEP warning for WASM threads (single-threaded worker worked) and wallet RPC `api.zan.top` issue (fixed by switching wallet RPC to `https://bsc-testnet.bnbchain.org`) | pending commit
 - 2026-12-29 | P0-5 | pass: fund.mjs (mint `0x6646...ed3d`, approve `0xefcd...e2ec`, wrap `0xae72...3459`, setOperator `0x10bf...0964`) + claim.ts (`0x32fe9c08aba681bc13a90d90f607293000d85bf5388d3cc72470bbc39953a978`) exited 0; `total claimed (base units): 230230n` (385 × 598s); Q1 & Q2 live-confirmed (cap/shortfall still untested) | pending commit
 - 2026-12-29 | P0-4 | pass: encrypt -> staticCall -> createStream tx `0xac41b4ea17738d3c4056ea0a61785d02ac90b5afb593775a13d0d3e9bbb94583` -> `decrypted rate: 385n (expected 385)`; needed `NODE_OPTIONS='--dns-result-order=ipv4first --no-network-family-autoselection'` on Node 24/Windows to avoid `UND_ERR_CONNECT_TIMEOUT`; Q3 confirmed (no API key needed); note process lingered after `sdk.terminate()` | pending commit

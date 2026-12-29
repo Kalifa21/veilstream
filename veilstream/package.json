@@ -11,6 +11,7 @@
     "start": "next start",
     "compile": "node scripts/compile.mjs",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test lib/money.test.ts",
     "deploy": "node --env-file=.env scripts/deploy.mjs",
     "spike": "tsx --env-file=.env scripts/spike.ts",
     "fund": "node --env-file=.env scripts/fund.mjs",
