@@ -16,7 +16,8 @@
     "spike": "tsx --env-file=.env scripts/spike.ts",
     "fund": "node --env-file=.env scripts/fund.mjs",
     "claim": "tsx --env-file=.env scripts/claim.ts",
-    "check:negative": "tsx --env-file=.env scripts/negative-checks.ts"
+    "check:negative": "tsx --env-file=.env scripts/negative-checks.ts",
+    "check:pause": "tsx --env-file=.env scripts/pause-test.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",
