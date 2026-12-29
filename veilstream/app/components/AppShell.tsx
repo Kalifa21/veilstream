@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { CHAIN_ID, PAYROLL_ADDRESS } from "../../lib/contracts";
 import { CreateStreamForm } from "./CreateStreamForm";
+import { EmployeePayslip } from "./EmployeePayslip";
 import { EmployerSetup } from "./EmployerSetup";
 import { EmployerStreams } from "./EmployerStreams";
 import { FloatingNav } from "./FloatingNav";
@@ -118,20 +119,6 @@ function VeilStreamContent() {
           </div>
 
           <div className="role-grid">
-            <article id="employee" className={`glass-card role-card ${ready ? "" : "role-card--locked"}`}>
-              <div style={{ display: "grid", gap: "12px" }}>
-                <span className="glass-icon-tile glass-icon-tile--slate">
-                  <UserIcon width={21} height={21} />
-                </span>
-                <h3>Employee</h3>
-                <p>
-                  Sign a permit in your wallet to reveal your encrypted salary rate, accrued pay,
-                  and total claimed. Watch a live estimate tick and claim anytime.
-                </p>
-              </div>
-              <span className="pill">Tasks P2-4 &amp; P2-5</span>
-            </article>
-
             <article id="auditor" className={`glass-card role-card ${ready ? "" : "role-card--locked"}`}>
               <div style={{ display: "grid", gap: "12px" }}>
                 <span className="glass-icon-tile glass-icon-tile--brass">
@@ -146,6 +133,26 @@ function VeilStreamContent() {
               <span className="pill">Task P2-6</span>
             </article>
           </div>
+        </section>
+
+        <section id="employee" aria-labelledby="employee-heading">
+          <div className="section-header">
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <span className="glass-icon-tile glass-icon-tile--sm glass-icon-tile--slate">
+                <UserIcon width={17} height={17} />
+              </span>
+              <div>
+                <h2 id="employee-heading" className="section-title">
+                  Employee
+                </h2>
+                <p className="section-desc">
+                  Reveal your encrypted payslip and watch your live estimate tick. Claiming arrives
+                  in P2-5.
+                </p>
+              </div>
+            </div>
+          </div>
+          <EmployeePayslip />
         </section>
 
         <section id="employer" aria-labelledby="employer-heading">

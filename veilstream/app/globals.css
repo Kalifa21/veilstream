@@ -1406,6 +1406,25 @@ select.glass-input option {
   color: var(--green);
 }
 
+.metric-clear {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.metric-estimate {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.probe-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .nav-icon-btn:focus-visible,
 .nav-wallet-btn:focus-visible,
 .nav-bubble:focus-visible,

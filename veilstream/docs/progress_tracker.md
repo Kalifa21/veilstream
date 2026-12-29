@@ -20,7 +20,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P2-1 Wallet connect (EIP-6963) + health strip. Accept: two wallets listed; wrong chain blocked. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed UI, wallets, wrong-chain block, health strip, light/dark liquid-glass theme, collapsing top-right bubble, and local wallet icons.)
 - [x] P2-2 Employer setup (approve, wrap, setOperator). Accept: a new wallet completes it in the UI. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed all 4 steps — Mint, Approve, Wrap, Authorize — confirmed in Chrome UI.)
 - [x] P2-3 Create stream with progress states. Accept: stream appears in the list. (Proof: tx `0x4d4645890f3d5ef72855efb172729eb631919c5617e2f0e76d38a67ff6be69df`, status 1, block 151376490, gasUsed 586731, stream #2 created, `streamCount=3`; `typecheck` exit 0, `test` 11/11.)
-- [ ] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot.
+- [x] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed employee revealed rate/banked/total claimed + live estimate, and third wallet received `Access denied` in Privacy access check.)
 - [ ] P2-5 Claim, pause, resume. Accept: all three from the UI.
 - [ ] P2-6 Auditor delegate, view, revoke. Accept: auditor reads, then cannot after revoke (clear cached values).
 - [ ] P2-7 Diagnostics drawer. Accept: a forced revert shows raw details.
@@ -45,6 +45,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P2-4 | pass: added `lib/decrypt.ts` & `EmployeePayslip.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed employee decrypt + live estimate worked and third wallet got `Access denied` | pending commit
 - 2026-12-29 | P2-3 | pass: UI created stream #2 (`0x4d4645890f3d5ef72855efb172729eb631919c5617e2f0e76d38a67ff6be69df`, status 1, block 151376490, gasUsed 586731, `streamCount=3`); `typecheck` exit 0, `test` 11/11; Q4 resolved via `streamCount` loop | pending commit
 - 2026-12-29 | P2-2 | pass: added `lib/abis.ts`, `lib/tx.ts`, `app/components/EmployerSetup.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed all 4 steps (Mint, Approve, Wrap, Authorize) confirmed in Chrome UI | pending commit
 - 2026-12-29 | P2-1 | pass: full liquid-glass UI (dark obsidian monochrome + stone-mist light mode, theme toggle, collapsing top-right glass bubble, single Connect Wallet popover with EIP-6963 + legacy fallbacks + local wallet SVGs, wrong-chain block, health strip); `typecheck` exit 0, `test` 11/11; user approved | pending commit
