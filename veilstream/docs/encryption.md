@@ -4,7 +4,7 @@ The last build failed here. Follow this exactly.
 
 ## Status of this code
 Compiled / type-checked on 29 Dec 2026 against @zama-fhe/sdk 3.10.0, @fhevm/solidity 0.14.9, ethers 6.18.
-NOT yet run against the live testnet. Task P0-4 does that.
+Live-verified on BSC Testnet (chain 97) in P0-4 (Node spike), P0-5 (fund + claim), and P0-6 (Chrome Web Worker spike).
 
 ## Correct API
 - Chain preset: import { bscTestnet } from "@zama-fhe/sdk/chains" (also exported by /node, NOT by /web).
@@ -35,6 +35,7 @@ Do not use: fhevmjs, @zama-fhe/relayer-sdk, createInstance, SepoliaConfig, or an
 2. Copy node_modules/@zama-fhe/sdk/dist/esm/encrypt.worker.js to public/ and pass web({ offloadWorker: "/encrypt.worker.js" }).
 3. To isolate the cause only, try web({ offloadEncrypt: false }).
 VERIFY whether COOP/COEP headers are needed; do not add them unless an error asks for it.
+Observed in P0-6 (Next.js 16.5.3 Turbopack): `encrypt.worker.js` spawned cleanly without copying to `public/`, and logged a non-fatal warning asking for `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` to enable WASM threads. Single-threaded worker encryption still succeeded with a smooth UI. Consider adding those headers (or keeping single-threaded if incompatible with external assets) during Phase 2.
 
 ## Debug order (always this order)
 1. Node spike works? If not, it is config, RPC, relayer or versions. Do not touch the frontend.
