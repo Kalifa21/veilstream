@@ -6,7 +6,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P0-1 Setup. Accept: `npm install` succeeds; `node -v` is 22 or newer. (Proof: `node -v` -> `v24.12.0`; `npm install` exited 0, added 52 packages.)
 - [x] P0-2 Compile. Copy reference files into contracts/, scripts/, lib/. Accept: `npm run compile` and `npm run typecheck` pass. (Proof: `Compiled. Bytecode bytes: 4999`, exit 0; `tsc --noEmit` exit 0.)
 - [x] P0-3 Deploy (needs go). Accept: address in .env; code visible on testnet.bscscan.com. (Proof: `0x4AeEA9cbAE5E66494782B3aAa6dAa25f87Ed908F`; `getCode` = 4205 bytes on chain 97; user confirmed saved in `.env` and bytecode visible on testnet.bscscan.com.)
-- [ ] P0-4 Node encryption spike (needs go). Accept: spike prints a tx hash and "decrypted rate: 385".
+- [x] P0-4 Node encryption spike (needs go). Accept: spike prints a tx hash and "decrypted rate: 385". (Proof: tx `0xac41b4ea17738d3c4056ea0a61785d02ac90b5afb593775a13d0d3e9bbb94583`; printed `decrypted rate: 385n (expected 385)` using `NODE_OPTIONS='--dns-result-order=ipv4first --no-network-family-autoselection'`; process stayed open after `sdk.terminate()` and was stopped.)
 - [ ] P0-5 Fund and claim (needs go). Accept: claim.ts prints a total above 0.
 - [ ] P0-6 Browser spike: one bare Next.js page, connect, encrypt, createStream. Accept: tx succeeds in Chrome with MetaMask or Rabby; UI does not freeze.
 
@@ -40,11 +40,12 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 ## Open questions (VERIFY)
 - Q1 USDCMock mint(address,uint256) signature and limit.
 - Q2 cUSDCMock behaves like the OpenZeppelin ERC7984 wrapper (wrap, setOperator, confidentialTransferFrom).
-- Q3 Testnet relayer needs no API key.
+- Q3 Testnet relayer needs no API key. (Verified in P0-4: `encrypt` and `decryptValues` succeeded against `https://relayer.testnet.zama.org` with no API key.)
 - Q4 Stream list: can the public RPC serve event logs? Fallback: loop over streamCount.
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P0-4 | pass: encrypt -> staticCall -> createStream tx `0xac41b4ea17738d3c4056ea0a61785d02ac90b5afb593775a13d0d3e9bbb94583` -> `decrypted rate: 385n (expected 385)`; needed `NODE_OPTIONS='--dns-result-order=ipv4first --no-network-family-autoselection'` on Node 24/Windows to avoid `UND_ERR_CONNECT_TIMEOUT`; Q3 confirmed (no API key needed); note process lingered after `sdk.terminate()` | pending commit
 - 2026-12-29 | P0-3 | pass: deployed `0x4AeEA9cbAE5E66494782B3aAa6dAa25f87Ed908F` on chain 97 (4205 runtime bytes, `confidentialToken` = `0xbD875FBC6048461f703691793049Da082CeF9e78`, `streamCount` = 0); user confirmed `.env` updated & bytecode visible on testnet.bscscan.com | pending commit
 - 2026-12-29 | P0-2 | pass: copied 8 reference/ files verbatim; `npm run compile` exit 0 (4999 bytecode bytes); `npm run typecheck` exit 0 | pending commit
 - 2026-12-29 | P0-1 | pass: `node -v` v24.12.0; `npm install` exit 0 (52 packages added, 53 audited; 2 audit vulnerabilities: 1 low, 1 high — versions unchanged) | pending commit
