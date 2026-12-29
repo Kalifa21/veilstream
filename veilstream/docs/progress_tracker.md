@@ -5,7 +5,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 ## Phase 0: prove encryption (29 Dec - 1 Jan). Nothing else starts until P0-5 passes.
 - [x] P0-1 Setup. Accept: `npm install` succeeds; `node -v` is 22 or newer. (Proof: `node -v` -> `v24.12.0`; `npm install` exited 0, added 52 packages.)
 - [x] P0-2 Compile. Copy reference files into contracts/, scripts/, lib/. Accept: `npm run compile` and `npm run typecheck` pass. (Proof: `Compiled. Bytecode bytes: 4999`, exit 0; `tsc --noEmit` exit 0.)
-- [ ] P0-3 Deploy (needs go). Accept: address in .env; code visible on testnet.bscscan.com.
+- [x] P0-3 Deploy (needs go). Accept: address in .env; code visible on testnet.bscscan.com. (Proof: `0x4AeEA9cbAE5E66494782B3aAa6dAa25f87Ed908F`; `getCode` = 4205 bytes on chain 97; user confirmed saved in `.env` and bytecode visible on testnet.bscscan.com.)
 - [ ] P0-4 Node encryption spike (needs go). Accept: spike prints a tx hash and "decrypted rate: 385".
 - [ ] P0-5 Fund and claim (needs go). Accept: claim.ts prints a total above 0.
 - [ ] P0-6 Browser spike: one bare Next.js page, connect, encrypt, createStream. Accept: tx succeeds in Chrome with MetaMask or Rabby; UI does not freeze.
@@ -45,5 +45,6 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P0-3 | pass: deployed `0x4AeEA9cbAE5E66494782B3aAa6dAa25f87Ed908F` on chain 97 (4205 runtime bytes, `confidentialToken` = `0xbD875FBC6048461f703691793049Da082CeF9e78`, `streamCount` = 0); user confirmed `.env` updated & bytecode visible on testnet.bscscan.com | pending commit
 - 2026-12-29 | P0-2 | pass: copied 8 reference/ files verbatim; `npm run compile` exit 0 (4999 bytecode bytes); `npm run typecheck` exit 0 | pending commit
 - 2026-12-29 | P0-1 | pass: `node -v` v24.12.0; `npm install` exit 0 (52 packages added, 53 audited; 2 audit vulnerabilities: 1 low, 1 high — versions unchanged) | pending commit
