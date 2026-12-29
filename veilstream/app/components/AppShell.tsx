@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { CHAIN_ID, PAYROLL_ADDRESS } from "../../lib/contracts";
+import { EmployerSetup } from "./EmployerSetup";
 import { FloatingNav } from "./FloatingNav";
 import { HealthStrip } from "./HealthStrip";
 import { BriefcaseIcon, EyeIcon, GlobeIcon, LockIcon, ShieldIcon, UserIcon } from "./Icons";
@@ -113,20 +114,6 @@ function VeilStreamContent() {
           </div>
 
           <div className="role-grid">
-            <article id="employer" className={`glass-card role-card ${ready ? "" : "role-card--locked"}`}>
-              <div style={{ display: "grid", gap: "12px" }}>
-                <span className="glass-icon-tile">
-                  <BriefcaseIcon width={21} height={21} />
-                </span>
-                <h3>Employer</h3>
-                <p>
-                  Mint and wrap test USDC into cUSDCMock, approve the payroll contract, create
-                  encrypted per-second streams, and pause or resume without locking earned pay.
-                </p>
-              </div>
-              <span className="pill">Tasks P2-2 &amp; P2-3</span>
-            </article>
-
             <article id="employee" className={`glass-card role-card ${ready ? "" : "role-card--locked"}`}>
               <div style={{ display: "grid", gap: "12px" }}>
                 <span className="glass-icon-tile glass-icon-tile--slate">
@@ -155,6 +142,26 @@ function VeilStreamContent() {
               <span className="pill">Task P2-6</span>
             </article>
           </div>
+        </section>
+
+        <section id="employer" aria-labelledby="employer-heading">
+          <div className="section-header">
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <span className="glass-icon-tile glass-icon-tile--sm">
+                <BriefcaseIcon width={17} height={17} />
+              </span>
+              <div>
+                <h2 id="employer-heading" className="section-title">
+                  Employer
+                </h2>
+                <p className="section-desc">
+                  Fund encrypted cUSDC and authorize the payroll contract. Stream creation arrives in
+                  P2-3.
+                </p>
+              </div>
+            </div>
+          </div>
+          <EmployerSetup />
         </section>
 
         <section id="privacy" aria-labelledby="privacy-heading">

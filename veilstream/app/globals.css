@@ -1166,11 +1166,162 @@ a:hover {
   font-size: 0.82rem;
 }
 
+/* ── Employer Setup Checklist & Glass Form Controls ── */
+
+.setup-card {
+  display: grid;
+  gap: 16px;
+}
+
+.setup-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.glass-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--surface-inset);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.glass-input:focus {
+  border-color: var(--green-border);
+  background: var(--surface-hover);
+}
+
+.glass-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select.glass-input option {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.field-error {
+  font-size: 0.76rem;
+  color: var(--danger);
+}
+
+.setup-steps {
+  display: grid;
+  gap: 10px;
+}
+
+.setup-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-inset);
+  border: 1px solid var(--glass-border);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.setup-step--done {
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+
+.setup-step-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.step-index {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--icon-glass-bg);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--icon-glass-shadow);
+  color: var(--text-secondary);
+}
+
+.step-index--done {
+  background: var(--green);
+  border-color: transparent;
+  color: var(--green-ink);
+}
+
+.setup-step-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.setup-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.setup-step-head h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.setup-step-meta {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.setup-step-body p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.step-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
 .nav-icon-btn:focus-visible,
 .nav-wallet-btn:focus-visible,
 .nav-bubble:focus-visible,
 .wallet-option:focus-visible,
 .btn:focus-visible,
+.glass-input:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
