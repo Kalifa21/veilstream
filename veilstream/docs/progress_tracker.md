@@ -17,7 +17,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P1-4 Verify contract on BscScan. Accept: verified source visible. (Proof: `scripts/verify.mjs` generated `artifacts/standard-input.json` with exact 4999-byte match; user uploaded via Standard-Json-Input and confirmed green checkmark on `testnet.bscscan.com/address/0x4AeEA9cbAE5E66494782B3aAa6dAa25f87Ed908F#code`.)
 
 ## Phase 2: frontend (6 - 10 Jan)
-- [ ] P2-1 Wallet connect (EIP-6963) + health strip. Accept: two wallets listed; wrong chain blocked.
+- [x] P2-1 Wallet connect (EIP-6963) + health strip. Accept: two wallets listed; wrong chain blocked. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed UI, wallets, wrong-chain block, health strip, light/dark liquid-glass theme, collapsing top-right bubble, and local wallet icons.)
 - [ ] P2-2 Employer setup (approve, wrap, setOperator). Accept: a new wallet completes it in the UI.
 - [ ] P2-3 Create stream with progress states. Accept: stream appears in the list.
 - [ ] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot.
@@ -45,6 +45,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P2-1 | pass: full liquid-glass UI (dark obsidian monochrome + stone-mist light mode, theme toggle, collapsing top-right glass bubble, single Connect Wallet popover with EIP-6963 + legacy fallbacks + local wallet SVGs, wrong-chain block, health strip); `typecheck` exit 0, `test` 11/11; user approved | pending commit
 - 2026-12-29 | P1-4 | pass: `scripts/verify.mjs` generated `artifacts/standard-input.json` (7 sources, exact 4999-byte match); manual upload on `testnet.bscscan.com/verifyContract` succeeded (user confirmed green checkmark on `#code`) | pending commit
 - 2026-12-29 | P1-3 | pass: stream 0 pause (`0xdbd9...3178`, `bankedAtPause=3474625` = 385×9025s) -> claim #1 (`0xc781...8ee1`, +32s paused, `delta1=3474625`, `banked=0`) -> claim #2 (`0x5fe5...8661`, +35s paused, `delta2=0`, `banked=0`); exit 0; stream 0 left paused | pending commit
 - 2026-12-29 | P1-2 | pass: created `scripts/negative-checks.ts` & `"check:negative"` script; 5/5 read-only checks reverted with exact custom errors (`NotEmployee`, `NotEmployer`, `ZeroAddress`, incl. stream 1 cross-role checks); `typecheck` exit 0 | pending commit

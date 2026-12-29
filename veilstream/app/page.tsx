@@ -2,11 +2,15 @@
 
 import dynamic from "next/dynamic";
 
-const SpikeClient = dynamic(() => import("./spike-client").then((m) => m.SpikeClient), {
+const AppShell = dynamic(() => import("./components/AppShell").then((m) => m.AppShell), {
   ssr: false,
-  loading: () => <p>Loading browser spike...</p>,
+  loading: () => (
+    <main className="page-shell">
+      <div className="glass-card">Loading VeilStream…</div>
+    </main>
+  ),
 });
 
 export default function Page() {
-  return <SpikeClient />;
+  return <AppShell />;
 }
