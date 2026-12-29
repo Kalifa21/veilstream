@@ -1,0 +1,48 @@
+# Progress tracker
+
+Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
+
+## Phase 0: prove encryption (29 Dec - 1 Jan). Nothing else starts until P0-5 passes.
+- [ ] P0-1 Setup. Accept: `npm install` succeeds; `node -v` is 22 or newer.
+- [ ] P0-2 Compile. Copy reference files into contracts/, scripts/, lib/. Accept: `npm run compile` and `npm run typecheck` pass.
+- [ ] P0-3 Deploy (needs go). Accept: address in .env; code visible on testnet.bscscan.com.
+- [ ] P0-4 Node encryption spike (needs go). Accept: spike prints a tx hash and "decrypted rate: 385".
+- [ ] P0-5 Fund and claim (needs go). Accept: claim.ts prints a total above 0.
+- [ ] P0-6 Browser spike: one bare Next.js page, connect, encrypt, createStream. Accept: tx succeeds in Chrome with MetaMask or Rabby; UI does not freeze.
+
+## Phase 1: contract and logic (2 - 5 Jan)
+- [ ] P1-1 lib/money.ts with node:test tests. Accept: tests pass.
+- [ ] P1-2 Negative checks script. Accept: non-employee claim, non-employer pause and zero-address constructor all revert.
+- [ ] P1-3 Pause test on testnet. Accept: earned amount claimable while paused; no pay added for paused time.
+- [ ] P1-4 Verify contract on BscScan. Accept: verified source visible.
+
+## Phase 2: frontend (6 - 10 Jan)
+- [ ] P2-1 Wallet connect (EIP-6963) + health strip. Accept: two wallets listed; wrong chain blocked.
+- [ ] P2-2 Employer setup (approve, wrap, setOperator). Accept: a new wallet completes it in the UI.
+- [ ] P2-3 Create stream with progress states. Accept: stream appears in the list.
+- [ ] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot.
+- [ ] P2-5 Claim, pause, resume. Accept: all three from the UI.
+- [ ] P2-6 Auditor delegate, view, revoke. Accept: auditor reads, then cannot after revoke (clear cached values).
+- [ ] P2-7 Diagnostics drawer. Accept: a forced revert shows raw details.
+
+## Phase 3: ship (11 - 14 Jan)
+- [ ] P3-1 Deploy to Vercel (needs go). Accept: full flow on the public URL in a fresh browser.
+- [ ] P3-2 README: setup, privacy table, addresses, limitations. Accept: a stranger can run it.
+- [ ] P3-3 3-minute video, X thread. 
+- [ ] P3-4 Submit on HackQuest by 14 Jan.
+
+## Decisions
+- D1 Per-second streaming.
+- D2 Auditor access by expiring delegation, not FHE.allow.
+- D3 solc-js + ethers, no Hardhat/Foundry.
+- D4 Claims work on paused streams.
+
+## Open questions (VERIFY)
+- Q1 USDCMock mint(address,uint256) signature and limit.
+- Q2 cUSDCMock behaves like the OpenZeppelin ERC7984 wrapper (wrap, setOperator, confidentialTransferFrom).
+- Q3 Testnet relayer needs no API key.
+- Q4 Stream list: can the public RPC serve event logs? Fallback: loop over streamCount.
+- Q5 Hackathon rules on AI-written code and eligibility.
+
+## Log
+(date, task, result, commit)

@@ -1,0 +1,28 @@
+{
+  "name": "veilstream",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "typecheck": "tsc --noEmit",
+    "deploy": "node --env-file=.env scripts/deploy.mjs",
+    "spike": "tsx --env-file=.env scripts/spike.ts",
+    "fund": "node --env-file=.env scripts/fund.mjs",
+    "claim": "tsx --env-file=.env scripts/claim.ts"
+  },
+  "dependencies": {
+    "@fhevm/solidity": "0.14.9",
+    "@tanstack/query-core": "5.109.0",
+    "@zama-fhe/sdk": "3.10.0",
+    "encrypted-types": "0.0.4",
+    "ethers": "6.18.0",
+    "viem": "2.58.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "solc": "0.8.24",
+    "tsx": "4.23.16",
+    "typescript": "~5.9.3"
+  }
+}
