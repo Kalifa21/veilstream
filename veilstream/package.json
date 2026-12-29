@@ -15,7 +15,8 @@
     "deploy": "node --env-file=.env scripts/deploy.mjs",
     "spike": "tsx --env-file=.env scripts/spike.ts",
     "fund": "node --env-file=.env scripts/fund.mjs",
-    "claim": "tsx --env-file=.env scripts/claim.ts"
+    "claim": "tsx --env-file=.env scripts/claim.ts",
+    "check:negative": "tsx --env-file=.env scripts/negative-checks.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",

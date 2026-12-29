@@ -12,7 +12,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 
 ## Phase 1: contract and logic (2 - 5 Jan)
 - [x] P1-1 lib/money.ts with node:test tests. Accept: tests pass. (Proof: `npm test` 11/11 pass; `npm run typecheck` exit 0; `npm run compile` exit 0.)
-- [ ] P1-2 Negative checks script. Accept: non-employee claim, non-employer pause and zero-address constructor all revert.
+- [x] P1-2 Negative checks script. Accept: non-employee claim, non-employer pause and zero-address constructor all revert. (Proof: `npm run check:negative` exit 0 — 5/5 custom errors matched: `NotEmployee`, `NotEmployer`, `NotEmployee` on stream 1, `NotEmployer` on stream 1, `ZeroAddress`; `npm run typecheck` exit 0.)
 - [ ] P1-3 Pause test on testnet. Accept: earned amount claimable while paused; no pay added for paused time.
 - [ ] P1-4 Verify contract on BscScan. Accept: verified source visible.
 
@@ -45,6 +45,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-29 | P1-2 | pass: created `scripts/negative-checks.ts` & `"check:negative"` script; 5/5 read-only checks reverted with exact custom errors (`NotEmployee`, `NotEmployer`, `ZeroAddress`, incl. stream 1 cross-role checks); `typecheck` exit 0 | pending commit
 - 2026-12-29 | P1-1 | pass: created `lib/money.ts` & `lib/money.test.ts`, added `"test"` script; `npm test` 11/11 pass, `npm run typecheck` exit 0, `npm run compile` exit 0 (4999 bytes) | pending commit
 - 2026-12-29 | P0-6 | pass: Chrome browser spike created stream 1 (`0x591b94260b1e3ca9201ffc7af92ba29eb5ccb891c48d6d2de07f92d9ee5cb18f`, status 1, block 151360709, gasUsed 586767, streamCount=2); smooth UI heartbeat in `encrypt.worker.js`; noted COOP/COEP warning for WASM threads (single-threaded worker worked) and wallet RPC `api.zan.top` issue (fixed by switching wallet RPC to `https://bsc-testnet.bnbchain.org`) | pending commit
 - 2026-12-29 | P0-5 | pass: fund.mjs (mint `0x6646...ed3d`, approve `0xefcd...e2ec`, wrap `0xae72...3459`, setOperator `0x10bf...0964`) + claim.ts (`0x32fe9c08aba681bc13a90d90f607293000d85bf5388d3cc72470bbc39953a978`) exited 0; `total claimed (base units): 230230n` (385 × 598s); Q1 & Q2 live-confirmed (cap/shortfall still untested) | pending commit
