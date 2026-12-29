@@ -3,7 +3,7 @@
 Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 
 ## Phase 0: prove encryption (29 Dec - 1 Jan). Nothing else starts until P0-5 passes.
-- [ ] P0-1 Setup. Accept: `npm install` succeeds; `node -v` is 22 or newer.
+- [x] P0-1 Setup. Accept: `npm install` succeeds; `node -v` is 22 or newer. (Proof: `node -v` -> `v24.12.0`; `npm install` exited 0, added 52 packages.)
 - [ ] P0-2 Compile. Copy reference files into contracts/, scripts/, lib/. Accept: `npm run compile` and `npm run typecheck` pass.
 - [ ] P0-3 Deploy (needs go). Accept: address in .env; code visible on testnet.bscscan.com.
 - [ ] P0-4 Node encryption spike (needs go). Accept: spike prints a tx hash and "decrypted rate: 385".
@@ -45,4 +45,4 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
-(date, task, result, commit)
+- 2026-12-29 | P0-1 | pass: `node -v` v24.12.0; `npm install` exit 0 (52 packages added, 53 audited; 2 audit vulnerabilities: 1 low, 1 high — versions unchanged) | pending commit
