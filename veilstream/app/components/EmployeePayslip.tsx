@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { PAYROLL_ABI } from "../../lib/abis";
+import { PAYROLL_ADDRESS } from "../../lib/contracts";
 import { decryptStreamFigures, type ClearStreamFigures } from "../../lib/decrypt";
 import { SECONDS_PER_MONTH, estimateAccrued, formatTokenAmount } from "../../lib/money";
 import { fetchAllStreams, formatCheckpointTime, type StreamRecord } from "../../lib/streams";
+import { runContractWrite, type TxStage } from "../../lib/tx";
 import {
   BSC_TESTNET_EXPLORER,
   formatErrorDetails,
@@ -18,7 +21,37 @@ interface RevealError {
   details: string;
 }
 
-export function EmployeePayslip() {
+interface ClaimState {
+  status: "idle" | TxStage | "success" | "error";
+  txHash?: string;
+  errorSummary?: string;
+  errorDetails?: string;
+}
+
+function summarizeClaimError(err: unknown): string {
+  if (isUserRejectedError(err)) {
+    return "Claim transaction was cancelled in your wallet.";
+  }
+  const raw = formatErrorDetails(err);
+  if (raw.includes("ERC7984UnauthorizedSpender")) {
+    return "Employer has not authorized the payroll contract (setOperator), or authorization expired.";
+  }
+  if (raw.includes("ERC7984ZeroBalance")) {
+    return "Employer has not wrapped any cUSDCMock yet.";
+  }
+  if (raw.includes("NotEmployee")) {
+    return "Only the employee wallet for this stream can claim.";
+  }
+  return "Claim could not complete.";
+}
+
+export function EmployeePayslip({
+  refreshNonce = 0,
+  onChanged,
+}: {
+  refreshNonce?: number;
+  onChanged?: () => void;
+}) {
   const { selected, account, chainId, isWrongChain, ensureSdk } = useWallet();
   const [allStreams, setAllStreams] = useState<StreamRecord[]>([]);
   const [loading, setLoading] = useState(false);
@@ -26,6 +59,8 @@ export function EmployeePayslip() {
   const [revealed, setRevealed] = useState<Record<string, ClearStreamFigures>>({});
   const [revealingId, setRevealingId] = useState<string | null>(null);
   const [revealErrors, setRevealErrors] = useState<Record<string, RevealError>>({});
+  const [claimingId, setClaimingId] = useState<string | null>(null);
+  const [claimStates, setClaimStates] = useState<Record<string, ClaimState>>({});
   const [nowSec, setNowSec] = useState<bigint>(() => BigInt(Math.floor(Date.now() / 1000)));
 
   // Third-wallet access check state
@@ -38,6 +73,7 @@ export function EmployeePayslip() {
   useEffect(() => {
     setRevealed({});
     setRevealErrors({});
+    setClaimStates({});
     setProbeResult(null);
     setProbeError(null);
   }, [account, chainId, selected]);
@@ -74,13 +110,13 @@ export function EmployeePayslip() {
 
   useEffect(() => {
     void loadStreams();
-  }, [loadStreams]);
+  }, [loadStreams, refreshNonce]);
 
   const myStreams = account
     ? allStreams.filter((s) => s.employee.toLowerCase() === account.toLowerCase())
     : [];
 
-  const ready = Boolean(selected && account && !isWrongChain);
+  const ready = Boolean(selected && account && !isWrongChain && PAYROLL_ADDRESS);
 
   const revealStream = async (stream: StreamRecord) => {
     if (!ready) return;
@@ -108,6 +144,46 @@ export function EmployeePayslip() {
       }));
     } finally {
       setRevealingId(null);
+    }
+  };
+
+  const claimStream = async (stream: StreamRecord) => {
+    if (!ready || !selected || !account || !PAYROLL_ADDRESS) return;
+    const key = stream.id.toString();
+    setClaimingId(key);
+    setClaimStates((prev) => ({ ...prev, [key]: { status: "simulating" } }));
+
+    try {
+      const txHash = await runContractWrite({
+        walletProvider: selected.provider,
+        signerAccount: account,
+        contractAddress: PAYROLL_ADDRESS,
+        abi: PAYROLL_ABI,
+        method: "claim",
+        args: [stream.id],
+        onStage: (stage) => setClaimStates((prev) => ({ ...prev, [key]: { status: stage } })),
+      });
+
+      // Clear stale revealed numbers so the employee re-reveals the fresh on-chain total.
+      setRevealed((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      setClaimStates((prev) => ({ ...prev, [key]: { status: "success", txHash } }));
+      await loadStreams();
+      onChanged?.();
+    } catch (err) {
+      setClaimStates((prev) => ({
+        ...prev,
+        [key]: {
+          status: "error",
+          errorSummary: summarizeClaimError(err),
+          errorDetails: formatErrorDetails(err),
+        },
+      }));
+    } finally {
+      setClaimingId(null);
     }
   };
 
@@ -171,8 +247,8 @@ export function EmployeePayslip() {
               My payslips
             </h3>
             <p className="section-desc">
-              Values stay locked until you sign a free permit in your wallet to decrypt them.
-              Nothing is stored in browser storage.
+              Values stay locked until you sign a free permit. Claim works on active and paused
+              streams; if the employer balance is short, 0 transfers and the rest stays banked.
             </p>
           </div>
           <button
@@ -188,7 +264,7 @@ export function EmployeePayslip() {
 
         {!account ? (
           <p className="muted" style={{ fontSize: "0.86rem", margin: 0 }}>
-            Connect your employee wallet from the top bar to view and reveal your payslip.
+            Connect your employee wallet from the top bar to view, reveal, and claim your payslip.
           </p>
         ) : loadError ? (
           <div className="error-box" role="alert" style={{ marginTop: 0 }}>
@@ -214,7 +290,9 @@ export function EmployeePayslip() {
               const key = stream.id.toString();
               const clear = revealed[key];
               const isRevealing = revealingId === key;
+              const isClaiming = claimingId === key;
               const err = revealErrors[key];
+              const claim = claimStates[key];
               const liveEstimate = clear
                 ? estimateAccrued({
                     banked: clear.banked,
@@ -247,12 +325,13 @@ export function EmployeePayslip() {
                       </span>
                     </div>
 
-                    <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+                    <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
                       {clear ? (
                         <button
                           type="button"
                           className="btn btn--sm"
                           onClick={() => hideStream(stream.id)}
+                          disabled={isClaiming}
                         >
                           <LockIcon width={13} height={13} />
                           Hide
@@ -260,14 +339,22 @@ export function EmployeePayslip() {
                       ) : (
                         <button
                           type="button"
-                          className="btn btn--primary btn--sm"
+                          className="btn btn--sm"
                           onClick={() => void revealStream(stream)}
-                          disabled={!ready || revealingId !== null}
+                          disabled={!ready || revealingId !== null || claimingId !== null}
                         >
                           <EyeIcon width={13} height={13} />
                           {isRevealing ? "Sign permit…" : "Reveal payslip"}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--sm"
+                        onClick={() => void claimStream(stream)}
+                        disabled={!ready || claimingId !== null}
+                      >
+                        {isClaiming ? `${claim?.status ?? "claiming"}…` : "Claim"}
+                      </button>
                     </div>
                   </div>
 
@@ -322,7 +409,14 @@ export function EmployeePayslip() {
                     <div className="stream-metric">
                       <span className="health-label">
                         Claimable now{" "}
-                        {clear && <span className="pill pill--brass" style={{ padding: "1px 6px", fontSize: "0.65rem" }}>estimate</span>}
+                        {clear && (
+                          <span
+                            className="pill pill--brass"
+                            style={{ padding: "1px 6px", fontSize: "0.65rem" }}
+                          >
+                            estimate
+                          </span>
+                        )}
                       </span>
                       {liveEstimate !== null ? (
                         <>
@@ -345,6 +439,38 @@ export function EmployeePayslip() {
                   <div className="muted" style={{ fontSize: "0.74rem" }}>
                     Last checkpoint: {formatCheckpointTime(stream.lastCheckpoint)}
                   </div>
+
+                  {claim?.status === "success" && claim.txHash && (
+                    <div className="step-feedback">
+                      <span className="pill pill--green">Claim confirmed</span>
+                      <a
+                        className="mono"
+                        href={`${BSC_TESTNET_EXPLORER}/tx/${claim.txHash}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ fontSize: "0.78rem" }}
+                      >
+                        View tx {shortAddress(claim.txHash)}
+                      </a>
+                      <span className="muted" style={{ fontSize: "0.76rem" }}>
+                        Click <strong>Reveal payslip</strong> to confirm your updated total claimed.
+                      </span>
+                    </div>
+                  )}
+
+                  {claim?.status === "error" && claim.errorSummary && (
+                    <div className="error-box" role="alert" style={{ marginTop: 0 }}>
+                      <div>{claim.errorSummary}</div>
+                      {claim.errorDetails && (
+                        <details>
+                          <summary style={{ cursor: "pointer", marginTop: "4px", fontSize: "0.74rem" }}>
+                            Details
+                          </summary>
+                          <pre className="error-details mono">{claim.errorDetails}</pre>
+                        </details>
+                      )}
+                    </div>
+                  )}
 
                   {err && (
                     <div className="error-box" role="alert" style={{ marginTop: 0 }}>
@@ -397,11 +523,7 @@ export function EmployeePayslip() {
             {probeBusy ? "Checking…" : "Attempt reveal"}
           </button>
           {probeResult && (
-            <button
-              type="button"
-              className="btn btn--sm"
-              onClick={() => setProbeResult(null)}
-            >
+            <button type="button" className="btn btn--sm" onClick={() => setProbeResult(null)}>
               Hide
             </button>
           )}

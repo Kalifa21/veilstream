@@ -1425,6 +1425,110 @@ select.glass-input option {
   gap: 10px;
 }
 
+/* ── Diagnostics Drawer (closed by default, bottom-right) ── */
+
+.diag-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 62;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--surface-nav);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 150ms ease;
+}
+
+.diag-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--green-border);
+}
+
+.diag-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: 0.72rem;
+}
+
+.diag-drawer {
+  position: fixed;
+  right: 20px;
+  bottom: 68px;
+  z-index: 68;
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(68vh, 540px);
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--surface-popover);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--shadow-popover);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  animation: popover-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.diag-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diag-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diag-list {
+  display: grid;
+  gap: 10px;
+}
+
+.diag-entry {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-inset);
+  border: 1px solid var(--danger-border);
+}
+
+.diag-raw {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+[data-theme="light"] .diag-raw {
+  background: rgba(20, 22, 21, 0.06);
+}
+
 .nav-icon-btn:focus-visible,
 .nav-wallet-btn:focus-visible,
 .nav-bubble:focus-visible,

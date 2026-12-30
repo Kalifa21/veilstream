@@ -8,7 +8,8 @@ import {
   type InterfaceAbi,
 } from "ethers";
 import { CHAIN_ID } from "./contracts";
-import { BSC_TESTNET_RPC, type WalletProvider } from "./wallet";
+import { recordDiagnostic } from "./diagnostics";
+import { BSC_TESTNET_RPC, shortAddress, type WalletProvider } from "./wallet";
 
 export type TxStage = "simulating" | "waiting for wallet" | "confirming";
 
@@ -40,6 +41,7 @@ export async function runContractWrite(params: RunContractWriteParams): Promise<
   }
 
   const readProvider = new JsonRpcProvider(BSC_TESTNET_RPC, CHAIN_ID);
+  let activeStage: TxStage = "simulating";
   try {
     const readContract = new Contract(target, abi, readProvider);
     const readFn = readContract.getFunction(method);
@@ -53,15 +55,25 @@ export async function runContractWrite(params: RunContractWriteParams): Promise<
     const writeContract = new Contract(target, abi, signer);
     const writeFn = writeContract.getFunction(method);
 
+    activeStage = "waiting for wallet";
     onStage?.("waiting for wallet");
     const tx = (await writeFn(...args, { gasLimit })) as { hash: `0x${string}` };
 
+    activeStage = "confirming";
     onStage?.("confirming");
     const receipt = await readProvider.waitForTransaction(tx.hash);
     if (!receipt || receipt.status !== 1) {
       throw new Error(`Transaction failed or was dropped: ${tx.hash}`);
     }
     return tx.hash;
+  } catch (err) {
+    recordDiagnostic({
+      source: `${method} (${shortAddress(target)})`,
+      stage: activeStage,
+      summary: `${method} failed during ${activeStage}.`,
+      error: err,
+    });
+    throw err;
   } finally {
     readProvider.destroy();
   }

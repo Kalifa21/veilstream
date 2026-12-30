@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { CHAIN_ID, PAYROLL_ADDRESS } from "../../lib/contracts";
 import { AuditorPanel } from "./AuditorPanel";
 import { CreateStreamForm } from "./CreateStreamForm";
+import { DiagnosticsDrawer } from "./DiagnosticsDrawer";
 import { EmployeePayslip } from "./EmployeePayslip";
 import { EmployerSetup } from "./EmployerSetup";
 import { EmployerStreams } from "./EmployerStreams";
@@ -280,6 +281,8 @@ function VeilStreamContent() {
           multiple streams to reduce public wrap-amount leakage.
         </footer>
       </main>
+
+      <DiagnosticsDrawer />
     </>
   );
 }

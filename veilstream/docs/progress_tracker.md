@@ -23,10 +23,10 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed employee revealed rate/banked/total claimed + live estimate, and third wallet received `Access denied` in Privacy access check.)
 - [x] P2-5 Claim, pause, resume. Accept: all three from the UI. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed pause, resume, and claim all worked in Chrome UI.)
 - [x] P2-6 Auditor delegate, view, revoke. Accept: auditor reads, then cannot after revoke (clear cached values). (Proof: `typecheck` exit 0, `test` 11/11; user confirmed grant, delegated reveal, revoke, and post-revoke denial live in Chrome UI.)
-- [ ] P2-7 Diagnostics drawer. Accept: a forced revert shows raw details.
+- [x] P2-7 Diagnostics drawer. Accept: a forced revert shows raw details. (Proof: `typecheck` exit 0, `test` 11/11; user clicked Test forced revert + Copy and pasted raw `CALL_EXCEPTION` with `data: "0x0ae9c7ed"` / `NotEmployee()` selector.)
 
 ## Phase 3: ship (11 - 14 Jan)
-- [ ] P3-1 Deploy to Vercel (needs go). Accept: full flow on the public URL in a fresh browser.
+- [~] P3-1 Deploy to Vercel (needs go). Accept: full flow on the public URL in a fresh browser. (Local gate passed: `compile` 4999 B, `typecheck` exit 0, `test` 11/11, `next build` exit 0; awaiting push + Vercel deploy + fresh browser check.)
 - [ ] P3-2 README: setup, privacy table, addresses, limitations. Accept: a stranger can run it.
 - [ ] P3-3 3-minute video, X thread. 
 - [ ] P3-4 Submit on HackQuest by 14 Jan.
@@ -45,6 +45,8 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-30 | P3-1 | doing: full local production gate passed (`compile` 4999 B, `typecheck` exit 0, `test` 11/11, `next build` exit 0, `.env` gitignored); awaiting user push + Vercel deploy + public URL test | pending commit
+- 2026-12-30 | P2-7 | pass: added `lib/diagnostics.ts`, wired `lib/tx.ts`, added `DiagnosticsDrawer.tsx`; `typecheck` exit 0, `test` 11/11; user verified forced revert captured raw `CALL_EXCEPTION` (`0x0ae9c7ed`) and copy button worked | pending commit
 - 2026-12-30 | P2-6 | pass: added `AuditorPanel.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed `delegateDecryption`, `delegatedDecryptValues`, `revokeDelegation`, and post-revoke denial live on BSC Testnet | pending commit
 - 2026-12-29 | P2-5 | pass: added Pause/Resume in `EmployerStreams.tsx` and Claim in `EmployeePayslip.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed all three worked in Chrome UI | pending commit
 - 2026-12-29 | P2-4 | pass: added `lib/decrypt.ts` & `EmployeePayslip.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed employee decrypt + live estimate worked and third wallet got `Access denied` | pending commit
