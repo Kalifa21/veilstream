@@ -28,7 +28,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 ## Phase 3: ship (11 - 14 Jan)
 - [x] P3-1 Deploy to Vercel (needs go). Accept: full flow on the public URL in a fresh browser. (Proof: live at `https://veilstream.vercel.app/`; local gate passed; user confirmed full flow works in fresh browser.)
 - [x] P3-2 README: setup, privacy table, addresses, limitations. Accept: a stranger can run it. (Created `README.md` with live Vercel URL, privacy table, verified addresses, commands, proof tx hashes, limitations, and troubleshooting.)
-- [ ] P3-3 3-minute video, X thread. 
+- [~] P3-3 3-minute video, X thread. (Script, X thread, and HackQuest copy drafted in `docs/submission_assets.md`; awaiting user recording & posting.)
 - [ ] P3-4 Submit on HackQuest by 14 Jan.
 
 ## Decisions
@@ -45,6 +45,7 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-30 | P3-3 | doing: drafted 3-minute video script, 7-post X thread, and HackQuest copy in `docs/submission_assets.md`; awaiting user recording & posting | pending commit
 - 2026-12-30 | P3-2 | pass: wrote `README.md` (live app, privacy table, BSC Testnet addresses, 6 flows, setup/scripts, verified proof txs, limitations, troubleshooting) | pending commit
 - 2026-12-30 | P3-1 | pass: deployed live at `https://veilstream.vercel.app/`; user confirmed full flow works in a fresh browser; polished local wallet SVGs (MetaMask, Zerion, added Phantom) | pending commit
 - 2026-12-30 | P2-7 | pass: added `lib/diagnostics.ts`, wired `lib/tx.ts`, added `DiagnosticsDrawer.tsx`; `typecheck` exit 0, `test` 11/11; user verified forced revert captured raw `CALL_EXCEPTION` (`0x0ae9c7ed`) and copy button worked | pending commit
