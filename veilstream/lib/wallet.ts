@@ -98,6 +98,13 @@ export const POPULAR_EVM_WALLETS: readonly KnownWalletInfo[] = [
     installUrl: "https://trustwallet.com/download",
     iconPath: "/wallets/trust.svg",
   },
+  {
+    id: "phantom",
+    name: "Phantom",
+    rdnsMatches: ["app.phantom"],
+    installUrl: "https://phantom.com/download",
+    iconPath: "/wallets/phantom.svg",
+  },
 ];
 
 function classifyLegacyProvider(provider: WalletProvider, index: number): Eip6963ProviderDetail {
