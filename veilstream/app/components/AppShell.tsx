@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { CHAIN_ID, PAYROLL_ADDRESS } from "../../lib/contracts";
+import { AuditorPanel } from "./AuditorPanel";
 import { CreateStreamForm } from "./CreateStreamForm";
 import { EmployeePayslip } from "./EmployeePayslip";
 import { EmployerSetup } from "./EmployerSetup";
@@ -20,7 +21,7 @@ function VeilStreamContent() {
   const toggleWallet = useCallback(() => setWalletOpen((open) => !open), []);
   const closeWallet = useCallback(() => setWalletOpen(false), []);
   const openWallet = useCallback(() => setWalletOpen(true), []);
-  const handleStreamCreated = useCallback(() => setStreamsRefreshNonce((n) => n + 1), []);
+  const handleStreamsChanged = useCallback(() => setStreamsRefreshNonce((n) => n + 1), []);
 
   const ready = Boolean(PAYROLL_ADDRESS) && account !== null && !isWrongChain;
 
@@ -117,22 +118,26 @@ function VeilStreamContent() {
               {ready ? "Ready on chain 97" : isWrongChain ? "Blocked" : "Locked"}
             </span>
           </div>
+        </section>
 
-          <div className="role-grid">
-            <article id="auditor" className={`glass-card role-card ${ready ? "" : "role-card--locked"}`}>
-              <div style={{ display: "grid", gap: "12px" }}>
-                <span className="glass-icon-tile glass-icon-tile--brass">
-                  <EyeIcon width={21} height={21} />
-                </span>
-                <h3>Auditor</h3>
-                <p>
-                  Receive temporary read-only decryption access with an expiry date, and lose
-                  access immediately when revoked. Auditors can never move funds.
+        <section id="auditor" aria-labelledby="auditor-heading">
+          <div className="section-header">
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <span className="glass-icon-tile glass-icon-tile--sm glass-icon-tile--brass">
+                <EyeIcon width={17} height={17} />
+              </span>
+              <div>
+                <h2 id="auditor-heading" className="section-title">
+                  Auditor
+                </h2>
+                <p className="section-desc">
+                  Grant expiring, revocable read-only decryption access or inspect delegated
+                  streams.
                 </p>
               </div>
-              <span className="pill">Task P2-6</span>
-            </article>
+            </div>
           </div>
+          <AuditorPanel />
         </section>
 
         <section id="employee" aria-labelledby="employee-heading">
@@ -146,13 +151,16 @@ function VeilStreamContent() {
                   Employee
                 </h2>
                 <p className="section-desc">
-                  Reveal your encrypted payslip and watch your live estimate tick. Claiming arrives
-                  in P2-5.
+                  Reveal your encrypted payslip, watch your live estimate tick, and claim accrued
+                  pay anytime.
                 </p>
               </div>
             </div>
           </div>
-          <EmployeePayslip />
+          <EmployeePayslip
+            refreshNonce={streamsRefreshNonce}
+            onChanged={handleStreamsChanged}
+          />
         </section>
 
         <section id="employer" aria-labelledby="employer-heading">
@@ -166,16 +174,19 @@ function VeilStreamContent() {
                   Employer
                 </h2>
                 <p className="section-desc">
-                  Fund encrypted cUSDC, authorize the payroll contract, and create encrypted
-                  per-second streams. Pause and resume arrive in P2-5.
+                  Fund encrypted cUSDC, authorize the payroll contract, create encrypted per-second
+                  streams, and pause or resume them anytime.
                 </p>
               </div>
             </div>
           </div>
           <div style={{ display: "grid", gap: "16px" }}>
             <EmployerSetup />
-            <CreateStreamForm onCreated={handleStreamCreated} />
-            <EmployerStreams refreshNonce={streamsRefreshNonce} />
+            <CreateStreamForm onCreated={handleStreamsChanged} />
+            <EmployerStreams
+              refreshNonce={streamsRefreshNonce}
+              onChanged={handleStreamsChanged}
+            />
           </div>
         </section>
 

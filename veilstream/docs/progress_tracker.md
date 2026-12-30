@@ -21,8 +21,8 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - [x] P2-2 Employer setup (approve, wrap, setOperator). Accept: a new wallet completes it in the UI. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed all 4 steps — Mint, Approve, Wrap, Authorize — confirmed in Chrome UI.)
 - [x] P2-3 Create stream with progress states. Accept: stream appears in the list. (Proof: tx `0x4d4645890f3d5ef72855efb172729eb631919c5617e2f0e76d38a67ff6be69df`, status 1, block 151376490, gasUsed 586731, stream #2 created, `streamCount=3`; `typecheck` exit 0, `test` 11/11.)
 - [x] P2-4 Payslip decrypt + estimate. Accept: employee sees it; a third wallet cannot. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed employee revealed rate/banked/total claimed + live estimate, and third wallet received `Access denied` in Privacy access check.)
-- [ ] P2-5 Claim, pause, resume. Accept: all three from the UI.
-- [ ] P2-6 Auditor delegate, view, revoke. Accept: auditor reads, then cannot after revoke (clear cached values).
+- [x] P2-5 Claim, pause, resume. Accept: all three from the UI. (Proof: `typecheck` exit 0, `test` 11/11; user confirmed pause, resume, and claim all worked in Chrome UI.)
+- [x] P2-6 Auditor delegate, view, revoke. Accept: auditor reads, then cannot after revoke (clear cached values). (Proof: `typecheck` exit 0, `test` 11/11; user confirmed grant, delegated reveal, revoke, and post-revoke denial live in Chrome UI.)
 - [ ] P2-7 Diagnostics drawer. Accept: a forced revert shows raw details.
 
 ## Phase 3: ship (11 - 14 Jan)
@@ -45,6 +45,8 @@ Status: [ ] todo, [~] doing, [x] done (with proof: command output or tx hash)
 - Q5 Hackathon rules on AI-written code and eligibility.
 
 ## Log
+- 2026-12-30 | P2-6 | pass: added `AuditorPanel.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed `delegateDecryption`, `delegatedDecryptValues`, `revokeDelegation`, and post-revoke denial live on BSC Testnet | pending commit
+- 2026-12-29 | P2-5 | pass: added Pause/Resume in `EmployerStreams.tsx` and Claim in `EmployeePayslip.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed all three worked in Chrome UI | pending commit
 - 2026-12-29 | P2-4 | pass: added `lib/decrypt.ts` & `EmployeePayslip.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed employee decrypt + live estimate worked and third wallet got `Access denied` | pending commit
 - 2026-12-29 | P2-3 | pass: UI created stream #2 (`0x4d4645890f3d5ef72855efb172729eb631919c5617e2f0e76d38a67ff6be69df`, status 1, block 151376490, gasUsed 586731, `streamCount=3`); `typecheck` exit 0, `test` 11/11; Q4 resolved via `streamCount` loop | pending commit
 - 2026-12-29 | P2-2 | pass: added `lib/abis.ts`, `lib/tx.ts`, `app/components/EmployerSetup.tsx`; `typecheck` exit 0, `test` 11/11; user confirmed all 4 steps (Mint, Approve, Wrap, Authorize) confirmed in Chrome UI | pending commit

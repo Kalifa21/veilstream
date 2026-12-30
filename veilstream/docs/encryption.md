@@ -52,7 +52,7 @@ After one decrypt: estimate = banked + rate * (now - lastCheckpoint), only while
 - Auditor reads: sdk.decryption.delegatedDecryptValues([{ encryptedValue, contractAddress }], delegatorAddress)
 - Expiry must be at least 1 hour ahead. A new grant can take a while to propagate; handle DelegationNotPropagatedError with a retry.
 - Scope: an employer's delegation covers every stream of theirs in this contract. Say this in the UI.
-VERIFY all three calls on testnet in P2-6.
+Live-verified on BSC Testnet (chain 97) in P2-6 (`delegateDecryption`, `revokeDelegation`, `delegatedDecryptValues`, and post-revoke denial).
 
 ## Salary units
 perSecond = monthlyAmountInBaseUnits / 2_592_000n  (6 decimals, 30-day month, rounds down).
